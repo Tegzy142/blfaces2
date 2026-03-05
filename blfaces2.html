@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BLFaces Beauty Studio | Bridal Glam & Makeup — Wuse, Abuja</title>
+<meta name="description" content="Abuja's premier bridal makeup studio. High-end glam, gele tying, home service & makeup academy. Book via WhatsApp today."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --rose:#B5544A;--rose-light:#F5EAE9;--rose-mid:#D4877A;
+  --gold:#B8965A;--ink:#1C1410;--body:#3D3530;--muted:#7A6E6A;
+  --border:#E8E0DB;--bg:#FDFAF8;--white:#FFFFFF;--alt:#F7F2EF;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--body);overflow-x:hidden;line-height:1.6;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+
+/* NAV */
+#navbar{position:fixed;top:0;width:100%;z-index:900;background:rgba(253,250,248,0.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);transition:box-shadow 0.3s;}
+#navbar.scrolled{box-shadow:0 2px 20px rgba(28,20,16,0.08);}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;}
+.logo{font-family:'Cormorant',serif;font-size:1.7rem;font-weight:700;color:var(--ink);letter-spacing:0.02em;}
+.logo span{color:var(--rose);}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center;}
+.nav-links a{font-size:0.82rem;font-weight:500;letter-spacing:0.06em;color:var(--muted);transition:color 0.2s;text-transform:uppercase;}
+.nav-links a:hover{color:var(--rose);}
+.nav-cta{background:var(--rose)!important;color:#fff!important;padding:10px 24px;border-radius:3px;font-size:0.8rem!important;font-weight:600!important;letter-spacing:0.08em!important;transition:background 0.2s!important;}
+.nav-cta:hover{background:#9A3F36!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{width:22px;height:2px;background:var(--ink);border-radius:2px;}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--white);z-index:800;flex-direction:column;align-items:center;justify-content:center;gap:36px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:'Cormorant',serif;font-size:2.2rem;font-weight:600;color:var(--ink);}
+.mobile-menu a:hover{color:var(--rose);}
+.mobile-close{position:absolute;top:24px;right:28px;font-size:2rem;background:none;border:none;cursor:pointer;color:var(--ink);}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:600px;overflow:hidden;}
+.slides{display:flex;height:100%;transition:transform 0.8s cubic-bezier(0.77,0,0.18,1);}
+.slide{min-width:100%;height:100%;position:relative;flex-shrink:0;}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(0.52);}
+.slide-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 80px;max-width:760px;}
+.slide-tag{font-size:0.75rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--rose-mid);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.slide-tag::before{content:'';width:28px;height:2px;background:var(--rose-mid);}
+.slide h1{font-family:'Cormorant',serif;font-size:clamp(3rem,6vw,6rem);font-weight:700;line-height:1.0;color:#fff;margin-bottom:20px;}
+.slide h1 em{font-style:italic;color:var(--rose-mid);}
+.slide p{font-size:1.05rem;color:rgba(255,255,255,0.82);max-width:480px;line-height:1.75;margin-bottom:36px;font-weight:300;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-white{background:#fff;color:var(--rose);padding:14px 32px;border-radius:3px;font-size:0.82rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.25s;}
+.btn-white:hover{background:var(--rose);color:#fff;}
+.btn-outline-white{border:2px solid rgba(255,255,255,0.6);color:#fff;padding:14px 32px;border-radius:3px;font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.25s;}
+.btn-outline-white:hover{border-color:#fff;background:rgba(255,255,255,0.1);}
+.slider-prev,.slider-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.15);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.3);color:#fff;width:52px;height:52px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s;z-index:10;}
+.slider-prev{left:28px;}.slider-next{right:28px;}
+.slider-prev:hover,.slider-next:hover{background:rgba(255,255,255,0.3);}
+.slider-dots{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10;}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.4);border:none;cursor:pointer;transition:all 0.3s;padding:0;}
+.dot.active{background:#fff;width:28px;border-radius:4px;}
+
+/* STATS */
+.stats-bar{background:var(--white);border-bottom:1px solid var(--border);box-shadow:0 4px 20px rgba(28,20,16,0.06);}
+.stats-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+.stat-item{padding:28px 32px;text-align:center;border-right:1px solid var(--border);}
+.stat-item:last-child{border-right:none;}
+.stat-item h3{font-family:'Cormorant',serif;font-size:2.2rem;font-weight:700;color:var(--rose);line-height:1;}
+.stat-item p{font-size:0.78rem;color:var(--muted);margin-top:6px;letter-spacing:0.05em;font-weight:500;}
+
+/* SECTIONS */
+.section{padding:88px 40px;}
+.container{max-width:1280px;margin:0 auto;}
+.section-label{font-size:0.72rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--rose);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.section-label::before{content:'';width:22px;height:2px;background:var(--rose);}
+.section-title{font-family:'Cormorant',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:16px;}
+.section-title em{font-style:italic;color:var(--rose);}
+.section-desc{font-size:0.95rem;color:var(--muted);max-width:520px;line-height:1.8;font-weight:300;}
+
+/* SERVICES */
+#services{background:var(--bg);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px;}
+.service-card{background:var(--white);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(28,20,16,0.1);}
+.service-card-img{height:220px;overflow:hidden;}
+.service-card-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 0.6s;}
+.service-card:hover .service-card-img img{transform:scale(1.06);}
+.service-card-body{padding:28px;}
+.service-card-body h3{font-family:'Cormorant',serif;font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:10px;}
+.service-card-body p{font-size:0.88rem;color:var(--muted);line-height:1.75;margin-bottom:20px;font-weight:300;}
+.service-footer{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border);}
+.service-price{font-size:1rem;font-weight:600;color:var(--rose);}
+.service-book-btn{font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--rose);display:flex;align-items:center;gap:6px;transition:gap 0.2s;}
+.service-book-btn:hover{gap:10px;}
+
+/* ABOUT */
+#about{background:var(--alt);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-images{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;}
+.about-img-main{grid-column:1/3;height:340px;overflow:hidden;border-radius:6px;}
+.about-img-main img{width:100%;height:100%;object-fit:cover;object-position:top;}
+.about-img-sm{height:200px;overflow:hidden;border-radius:6px;}
+.about-img-sm img{width:100%;height:100%;object-fit:cover;object-position:top;}
+.about-badge{position:absolute;bottom:-20px;right:-20px;background:var(--rose);color:#fff;width:110px;height:110px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 24px rgba(181,84,74,0.35);}
+.about-badge strong{font-family:'Cormorant',serif;font-size:1.8rem;font-weight:700;line-height:1;}
+.about-badge span{font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;opacity:0.9;margin-top:2px;}
+.about-content p{font-size:0.95rem;color:var(--muted);line-height:1.85;margin-bottom:18px;font-weight:300;}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;margin-bottom:32px;}
+.about-feature{display:flex;align-items:flex-start;gap:12px;background:var(--white);padding:14px;border-radius:6px;border:1px solid var(--border);}
+.feat-icon{width:36px;height:36px;flex-shrink:0;background:var(--rose-light);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.feat-text h5{font-size:0.85rem;font-weight:600;color:var(--ink);margin-bottom:2px;}
+.feat-text p{font-size:0.78rem;color:var(--muted);font-weight:300;line-height:1.4;}
+.btn-rose{background:var(--rose);color:#fff;display:inline-block;padding:14px 32px;border-radius:3px;font-size:0.82rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;transition:background 0.2s;}
+.btn-rose:hover{background:#9A3F36;}
+
+/* GALLERY */
+#gallery{background:var(--bg);padding-bottom:60px;}
+.gallery-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:16px;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:280px 280px;gap:10px;}
+.gal-item{overflow:hidden;border-radius:6px;position:relative;}
+.gal-item img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 0.6s;}
+.gal-item:hover img{transform:scale(1.07);}
+.gal-item:first-child{grid-row:span 2;}
+.gal-overlay{position:absolute;inset:0;background:rgba(28,20,16,0);display:flex;align-items:flex-end;padding:16px;transition:background 0.3s;}
+.gal-item:hover .gal-overlay{background:rgba(28,20,16,0.35);}
+.gal-label{font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#fff;opacity:0;transform:translateY(8px);transition:opacity 0.3s,transform 0.3s;}
+.gal-item:hover .gal-label{opacity:1;transform:translateY(0);}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--alt);}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px;}
+.t-card{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:36px 32px;position:relative;transition:box-shadow 0.3s;}
+.t-card:hover{box-shadow:0 12px 32px rgba(28,20,16,0.08);}
+.t-quote-mark{font-family:'Cormorant',serif;font-size:5rem;line-height:0.7;color:var(--rose-light);position:absolute;top:20px;right:24px;font-weight:700;}
+.t-stars{color:var(--rose);font-size:0.9rem;letter-spacing:2px;margin-bottom:16px;}
+.t-card p{font-family:'Cormorant',serif;font-size:1.1rem;font-style:italic;font-weight:400;color:var(--body);line-height:1.7;margin-bottom:24px;}
+.t-author{display:flex;align-items:center;gap:14px;border-top:1px solid var(--border);padding-top:20px;}
+.t-avatar{width:42px;height:42px;border-radius:50%;background:var(--rose);display:flex;align-items:center;justify-content:center;font-family:'Cormorant',serif;font-size:1.2rem;font-weight:700;color:#fff;flex-shrink:0;}
+.t-author strong{display:block;font-size:0.9rem;font-weight:600;color:var(--ink);}
+.t-author span{font-size:0.78rem;color:var(--muted);}
+
+/* LOCATION */
+#location{background:var(--bg);}
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:52px;}
+.loc-details{display:flex;flex-direction:column;}
+.loc-row{display:flex;gap:20px;align-items:flex-start;padding:24px 0;border-bottom:1px solid var(--border);}
+.loc-row:first-child{padding-top:0;}
+.loc-icon-box{width:44px;height:44px;flex-shrink:0;background:var(--rose-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.loc-row h4{font-size:0.85rem;font-weight:600;color:var(--ink);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;}
+.loc-row p{font-size:0.9rem;color:var(--muted);line-height:1.7;font-weight:300;}
+.loc-row a{color:var(--rose);font-weight:500;}
+.loc-map-img{border-radius:8px;overflow:hidden;border:1px solid var(--border);height:460px;position:relative;}
+.loc-map-img iframe{width:100%;height:100%;border:0;}
+.map-overlay{background:rgba(253,250,248,0.92);backdrop-filter:blur(4px);border-radius:8px;padding:12px 20px;text-align:center;border:1px solid var(--border);}
+.map-overlay p{font-size:0.9rem;font-weight:500;color:var(--ink);}
+.map-overlay span{font-size:0.78rem;color:var(--muted);}
+
+/* CTA */
+.cta-banner{background:var(--rose);padding:80px 40px;text-align:center;position:relative;overflow:hidden;}
+.cta-banner::before{content:'';position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1400&q=40&fit=crop") center/cover;opacity:0.12;}
+.cta-inner{position:relative;z-index:2;max-width:640px;margin:0 auto;}
+.cta-inner h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:700;color:#fff;line-height:1.1;margin-bottom:16px;}
+.cta-inner h2 em{font-style:italic;}
+.cta-inner p{font-size:1rem;color:rgba(255,255,255,0.85);margin-bottom:36px;font-weight:300;line-height:1.7;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-white-lg{background:#fff;color:var(--rose);padding:15px 40px;border-radius:3px;font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.25s;}
+.btn-white-lg:hover{background:var(--ink);color:#fff;}
+.btn-bdr-white{border:2px solid rgba(255,255,255,0.6);color:#fff;padding:15px 40px;border-radius:3px;font-size:0.85rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.25s;}
+.btn-bdr-white:hover{border-color:#fff;background:rgba(255,255,255,0.15);}
+
+/* FOOTER */
+footer{background:var(--ink);}
+.footer-main{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:60px;padding:70px 40px 50px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.footer-brand .logo{color:#fff;font-size:1.9rem;display:block;margin-bottom:16px;}
+.footer-brand p{font-size:0.85rem;line-height:1.8;max-width:260px;font-weight:300;color:rgba(253,250,248,0.5);}
+.footer-col h5{font-size:0.72rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--rose-mid);margin-bottom:20px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.footer-col ul a{font-size:0.85rem;color:rgba(253,250,248,0.45);transition:color 0.2s;font-weight:300;}
+.footer-col ul a:hover{color:var(--rose-mid);}
+.footer-bottom{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:24px 40px;flex-wrap:wrap;gap:14px;}
+.footer-bottom p{font-size:0.78rem;color:rgba(253,250,248,0.25);}
+.footer-socials{display:flex;gap:12px;}
+.footer-socials a{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(253,250,248,0.3);padding:8px 16px;border:1px solid rgba(255,255,255,0.1);border-radius:2px;transition:all 0.2s;}
+.footer-socials a:hover{color:var(--rose-mid);border-color:var(--rose-mid);}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}.d4{transition-delay:0.4s;}.d5{transition-delay:0.5s;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .nav-inner{padding:14px 24px;}
+  .section{padding:70px 24px;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .about-grid{grid-template-columns:1fr;gap:48px;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .gal-item:first-child{grid-row:span 1;height:240px;}
+  .gal-item{height:200px;}
+  .testimonials-grid{grid-template-columns:1fr 1fr;}
+  .location-grid{grid-template-columns:1fr;}
+  .footer-main{grid-template-columns:1fr 1fr;gap:40px;}
+  .stats-inner{grid-template-columns:1fr 1fr;}
+  .stat-item:nth-child(2){border-right:none;}
+  .stat-item:nth-child(3){border-right:1px solid var(--border);}
+  .stat-item:nth-child(4){border-right:none;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .slide-content{padding:0 28px;}
+  .services-grid{grid-template-columns:1fr;}
+  .testimonials-grid{grid-template-columns:1fr;}
+  .footer-main{grid-template-columns:1fr;padding:50px 24px 40px;}
+  .footer-bottom{padding:20px 24px;}
+  .cta-banner{padding:60px 24px;}
+}
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr;}
+  .gal-item{height:220px!important;}
+  .about-features{grid-template-columns:1fr;}
+  .hero-btns{flex-direction:column;align-items:flex-start;}
+  .stats-inner{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="menuClose">✕</button>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+  <a href="#location" onclick="closeMobile()">Studio</a>
+  <a href="https://wa.me/2348065628837?text=Hi!%20I'd%20like%20to%20book" style="color:var(--rose);">Book Now →</a>
+</div>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">BL<span>Faces</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#location">Studio</a></li>
+      <li><a href="https://wa.me/2348065628837?text=Hi!%20I'd%20like%20to%20book" class="nav-cta">Book Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO SLIDER -->
+<div class="hero" id="hero">
+  <div class="slides" id="slides">
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=1600&q=80&fit=crop&crop=top" alt="Bridal Glam" loading="eager" fetchpriority="high"/>
+      <div class="slide-content">
+        <div class="slide-tag">Abuja's Bridal Specialists</div>
+        <h1>Defining <em>Beauty,</em><br>One Face at a Time.</h1>
+        <p>High-end bridal transformations with a signature luminous, skincare-like finish that lasts all day.</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/2348065628837?text=Hi!%20I'd%20like%20to%20book" class="btn-white">Book on WhatsApp</a>
+          <a href="#services" class="btn-outline-white">View Services</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?w=1600&q=80&fit=crop&crop=top" alt="Bridal Transformation" loading="lazy"/>
+      <div class="slide-content">
+        <div class="slide-tag">Complete Bridal Packages</div>
+        <h1>Your Wedding Day,<br><em>Flawlessly Done.</em></h1>
+        <p>Precision gele tying, flawless coverage, and a look that photographs beautifully from every angle.</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/2348065628837?text=Hi!%20I'd%20like%20to%20book%20Bridal%20Glam" class="btn-white">Book Bridal Glam</a>
+          <a href="#gallery" class="btn-outline-white">See Our Work</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1600&q=80&fit=crop&crop=top" alt="Makeup Academy" loading="lazy"/>
+      <div class="slide-content">
+        <div class="slide-tag">BLFaces Makeup Academy</div>
+        <h1>Learn the Art of<br><em>Luminous Glam.</em></h1>
+        <p>Professional masterclasses, 1-on-1 coaching and self-application workshops for all skill levels.</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/2348065628837?text=Hi!%20I'm%20interested%20in%20the%20Makeup%20Academy" class="btn-white">Enquire About Training</a>
+          <a href="#services" class="btn-outline-white">All Services</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="slider-prev" id="prevBtn" aria-label="Previous">&#8592;</button>
+  <button class="slider-next" id="nextBtn" aria-label="Next">&#8594;</button>
+  <div class="slider-dots" id="dotsWrap">
+    <button class="dot active" data-i="0"></button>
+    <button class="dot" data-i="1"></button>
+    <button class="dot" data-i="2"></button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item fade-up"><h3>500+</h3><p>Brides Served</p></div>
+    <div class="stat-item fade-up d1"><h3>4.9★</h3><p>Client Rating</p></div>
+    <div class="stat-item fade-up d2"><h3>8+</h3><p>Years of Artistry</p></div>
+    <div class="stat-item fade-up d3"><h3>FCT</h3><p>Wuse, Abuja</p></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="section-label fade-up">What We Offer</div>
+    <h2 class="section-title fade-up d1">Our <em>Services</em></h2>
+    <p class="section-desc fade-up d2">From your wedding day to your next shoot — every service is crafted with a skincare-first approach for a glow that is real and lasting.</p>
+    <div class="services-grid">
+      <div class="service-card fade-up d1">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?w=600&q=75&fit=crop&crop=top" alt="Bridal Glam" loading="lazy"/>
+        </div>
+        <div class="service-card-body">
+          <h3>Bridal Glam + Gele</h3>
+          <p>Complete wedding day transformation — precision gele tying, long-wear foundation, and a luminous finish built for cameras and all-day celebrations.</p>
+          <div class="service-footer">
+            <span class="service-price">From ₦80,000</span>
+            <a href="https://wa.me/2348065628837?text=Hi!%20I'd%20like%20to%20book%20Bridal%20Glam" class="service-book-btn">Book Now →</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card fade-up d2">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=600&q=75&fit=crop&crop=top" alt="Editorial Glam" loading="lazy"/>
+        </div>
+        <div class="service-card-body">
+          <h3>Editorial & Shoot Glam</h3>
+          <p>HD makeup for photography, birthdays, and special events — bold, precise, and stunning under any lighting condition.</p>
+          <div class="service-footer">
+            <span class="service-price">From ₦40,000</span>
+            <a href="https://wa.me/2348065628837?text=Hi!%20I'd%20like%20to%20book%20Editorial%20Glam" class="service-book-btn">Book Now →</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card fade-up d3">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=75&fit=crop&crop=top" alt="Home Service" loading="lazy"/>
+        </div>
+        <div class="service-card-body">
+          <h3>Home Service</h3>
+          <p>We come to you. Professional setup, premium products, and immaculate results at your home, hotel, or venue across Abuja.</p>
+          <div class="service-footer">
+            <span class="service-price">From ₦50,000</span>
+            <a href="https://wa.me/2348065628837?text=Hi!%20I'd%20like%20to%20book%20Home%20Service" class="service-book-btn">Book Now →</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card fade-up d1">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=75&fit=crop&crop=top" alt="Makeup Masterclass" loading="lazy"/>
+        </div>
+        <div class="service-card-body">
+          <h3>Makeup Masterclass</h3>
+          <p>Professional training from beginner to advanced — colour theory, skin prep, bridal application, and editorial techniques taught hands-on.</p>
+          <div class="service-footer">
+            <span class="service-price">Enquire for Pricing</span>
+            <a href="https://wa.me/2348065628837?text=Hi!%20I'm%20interested%20in%20the%20Masterclass" class="service-book-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card fade-up d2">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=600&q=75&fit=crop&crop=top" alt="1-on-1 Coaching" loading="lazy"/>
+        </div>
+        <div class="service-card-body">
+          <h3>1-on-1 Private Coaching</h3>
+          <p>Personalised sessions tailored entirely to your goals. Intense, focused, and built around what you need to master the craft.</p>
+          <div class="service-footer">
+            <span class="service-price">Enquire for Pricing</span>
+            <a href="https://wa.me/2348065628837?text=Hi!%20I'm%20interested%20in%20Private%20Coaching" class="service-book-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card fade-up d3">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=75&fit=crop&crop=top" alt="Self Application" loading="lazy"/>
+        </div>
+        <div class="service-card-body">
+          <h3>Self-Application Workshop</h3>
+          <p>Learn to glam yourself. Practical workshops that give everyday women the confidence to achieve a professional finish at home.</p>
+          <div class="service-footer">
+            <span class="service-price">Enquire for Pricing</span>
+            <a href="https://wa.me/2348065628837?text=Hi!%20I'm%20interested%20in%20the%20Self-Application%20Workshop" class="service-book-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images fade-up">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=900&q=80&fit=crop&crop=top" alt="BLFaces Studio" loading="lazy"/>
+        </div>
+        <div class="about-img-sm">
+          <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=500&q=75&fit=crop&crop=top" alt="Artist at work" loading="lazy"/>
+        </div>
+        <div class="about-img-sm">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500&q=75&fit=crop&crop=top" alt="Studio session" loading="lazy"/>
+        </div>
+        <div class="about-badge">
+          <strong>8+</strong>
+          <span>Years of<br>Artistry</span>
+        </div>
+      </div>
+      <div class="about-content fade-up d2">
+        <div class="section-label">About BLFaces</div>
+        <h2 class="section-title">The <em>Luminous Glow</em> Specialist</h2>
+        <p>Bright Lovely Faces Beauty Studio was founded on one belief — that beautiful makeup starts with beautiful skin. Every look begins with deep skin prep, premium products, and an artist's eye for what flatters each unique face.</p>
+        <p>Specialising in traditional Nigerian bridal looks and high-fashion editorial finishes, BLFaces has become one of Abuja's most trusted names for brides and beauty lovers alike.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="feat-icon">💎</div>
+            <div class="feat-text"><h5>Skincare-Like Finish</h5><p>Glowy, not cakey — always.</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="feat-icon">👑</div>
+            <div class="feat-text"><h5>Bridal Specialist</h5><p>500+ brides transformed.</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="feat-icon">📍</div>
+            <div class="feat-text"><h5>Home Service</h5><p>We come to you in Abuja.</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="feat-icon">🎓</div>
+            <div class="feat-text"><h5>Makeup Academy</h5><p>Train under a pro artist.</p></div>
+          </div>
+        </div>
+        <a href="https://instagram.com/_blfaces" target="_blank" class="btn-rose">See Portfolio on Instagram →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section" style="padding-bottom:60px;">
+  <div class="container">
+    <div class="gallery-top">
+      <div>
+        <div class="section-label fade-up">Our Portfolio</div>
+        <h2 class="section-title fade-up d1">Styles We've <em>Created</em></h2>
+      </div>
+      <a href="https://instagram.com/_blfaces" target="_blank" style="font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--rose);">Follow @_blfaces →</a>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal-item fade-up">
+        <img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?w=700&q=75&fit=crop&crop=top" alt="Bridal Glam" loading="lazy"/>
+        <div class="gal-overlay"><span class="gal-label">Bridal Transformation</span></div>
+      </div>
+      <div class="gal-item fade-up d1">
+        <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=600&q=75&fit=crop&crop=top" alt="Editorial" loading="lazy"/>
+        <div class="gal-overlay"><span class="gal-label">Editorial Shoot</span></div>
+      </div>
+      <div class="gal-item fade-up d2">
+        <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=600&q=75&fit=crop&crop=top" alt="Natural Glow" loading="lazy"/>
+        <div class="gal-overlay"><span class="gal-label">Natural Glow</span></div>
+      </div>
+      <div class="gal-item fade-up d3">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=75&fit=crop&crop=top" alt="Special Event" loading="lazy"/>
+        <div class="gal-overlay"><span class="gal-label">Special Event Glam</span></div>
+      </div>
+      <div class="gal-item fade-up d4">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=75&fit=crop&crop=top" alt="Studio" loading="lazy"/>
+        <div class="gal-overlay"><span class="gal-label">Studio Session</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="section-label fade-up">Client Reviews</div>
+    <h2 class="section-title fade-up d1">What Our <em>Clients Say</em></h2>
+    <p class="section-desc fade-up d2">Real words from real brides and clients who trusted BLFaces for their most important moments.</p>
+    <div class="testimonials-grid">
+      <div class="t-card fade-up d1">
+        <div class="t-quote-mark">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p>"My wedding day makeup was absolutely flawless. She understood exactly the look I wanted — glowy, elegant, and long-lasting. Everyone kept asking who did my face!"</p>
+        <div class="t-author">
+          <div class="t-avatar">A</div>
+          <div><strong>Adaeze M.</strong><span>Bride · Wuse II, Abuja</span></div>
+        </div>
+      </div>
+      <div class="t-card fade-up d2">
+        <div class="t-quote-mark">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p>"I've tried so many MUAs in Abuja but BLFaces is on a different level entirely. My birthday photoshoot makeup stayed perfect for 10 full hours. Absolutely worth it!"</p>
+        <div class="t-author">
+          <div class="t-avatar">F</div>
+          <div><strong>Fatima K.</strong><span>Birthday Glam · Maitama, Abuja</span></div>
+        </div>
+      </div>
+      <div class="t-card fade-up d3">
+        <div class="t-quote-mark">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p>"The masterclass genuinely changed how I do makeup. Very detailed, very patient, and she clearly knows her craft deeply. Worth every naira and then some!"</p>
+        <div class="t-author">
+          <div class="t-avatar">C</div>
+          <div><strong>Chioma R.</strong><span>Masterclass Student · Abuja</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="section">
+  <div class="container">
+    <div class="section-label fade-up">Find Us</div>
+    <h2 class="section-title fade-up d1">Visit Our <em>Studio</em></h2>
+    <div class="location-grid">
+      <div class="loc-details">
+        <div class="loc-row fade-up">
+          <div class="loc-icon-box">📍</div>
+          <div><h4>Studio Address</h4><p>Wuse District, Abuja<br>Federal Capital Territory, Nigeria</p></div>
+        </div>
+        <div class="loc-row fade-up d1">
+          <div class="loc-icon-box">⏰</div>
+          <div><h4>Working Hours</h4><p>Monday – Saturday: 8:00am – 7:00pm<br>Sunday: By appointment only</p></div>
+        </div>
+        <div class="loc-row fade-up d2">
+          <div class="loc-icon-box">💬</div>
+          <div><h4>WhatsApp Booking</h4><p><a href="https://wa.me/2348065628837">+234 806 562 8837</a><br>Our primary booking channel — fast replies guaranteed.</p></div>
+        </div>
+        <div class="loc-row fade-up d3">
+          <div class="loc-icon-box">📸</div>
+          <div><h4>Instagram</h4><p><a href="https://instagram.com/_blfaces" target="_blank">@_blfaces</a> — Portfolio, booking & behind the scenes</p></div>
+        </div>
+        <div class="loc-row fade-up d4">
+          <div class="loc-icon-box">👍</div>
+          <div><h4>Facebook</h4><p><a href="https://facebook.com/BrightandLovelyFaces" target="_blank">Bright and Lovely Faces</a></p></div>
+        </div>
+      </div>
+      <div class="loc-map-img fade-up d2">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15760.89!2d7.4891!3d9.0735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e0ba5b1e3f5b1%3A0x3f95e35b0e5e3e0e!2sWuse%2C%20Abuja%2C%20Federal%20Capital%20Territory%2C%20Nigeria!5e0!3m2!1sen!2sng!4v1700000000000!5m2!1sen!2sng"
+          width="100%"
+          height="100%"
+          style="border:0;border-radius:6px;display:block;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="BLFaces Studio Location — Wuse, Abuja">
+        </iframe>
+        <div class="map-overlay" style="position:absolute;bottom:16px;left:16px;z-index:2;">
+          <p>📍 Wuse District, Abuja</p>
+          <span>Federal Capital Territory, Nigeria</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <div class="cta-inner">
+    <h2>Ready to Look <em>Absolutely Stunning?</em></h2>
+    <p>Message us on WhatsApp now and lock in your date. Whether it is your wedding, a shoot, or a special occasion — you deserve to glow.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/2348065628837?text=Hi!%20I'd%20like%20to%20book%20with%20BLFaces" class="btn-white-lg">📲 Book on WhatsApp</a>
+      <a href="https://instagram.com/_blfaces" target="_blank" class="btn-bdr-white">View Portfolio</a>
+    </div>
+    <p style="margin-top:20px;font-size:0.85rem;color:rgba(255,255,255,0.8);">Or call: <a href="tel:+2348065628837" style="color:#fff;font-weight:600;text-decoration:underline;">+234 806 562 8837</a></p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="#" class="logo">BL<span>Faces</span></a>
+      <p>Bright Lovely Faces Beauty Studio Ltd. Professional makeup artistry and education. Wuse, Abuja, FCT Nigeria.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Bridal Glam + Gele</a></li>
+        <li><a href="#services">Editorial & Shoots</a></li>
+        <li><a href="#services">Home Service</a></li>
+        <li><a href="#services">Makeup Masterclass</a></li>
+        <li><a href="#services">Private Coaching</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Studio</h5>
+      <ul>
+        <li><a href="#about">About BLFaces</a></li>
+        <li><a href="#gallery">Portfolio</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#location">Studio Location</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="https://instagram.com/_blfaces" target="_blank">Instagram @_blfaces</a></li>
+        <li><a href="https://facebook.com/BrightandLovelyFaces" target="_blank">Facebook Page</a></li>
+        <li><a href="https://wa.me/2348065628837">WhatsApp Us</a></li>
+        <li><a href="tel:+2348065628837">+234 806 562 8837</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Bright Lovely Faces Beauty Studio Ltd. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="https://instagram.com/_blfaces" target="_blank">Instagram</a>
+      <a href="https://wa.me/2348065628837">WhatsApp</a>
+      <a href="https://facebook.com/BrightandLovelyFaces" target="_blank">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);});
+document.getElementById('hamburger').onclick=()=>document.getElementById('mobileMenu').classList.add('open');
+document.getElementById('menuClose').onclick=()=>document.getElementById('mobileMenu').classList.remove('open');
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open');}
+
+let cur=0,tot=3,timer;
+const slidesEl=document.getElementById('slides');
+const dots=document.querySelectorAll('.dot');
+function goTo(n){cur=(n+tot)%tot;slidesEl.style.transform='translateX(-'+cur*100+'%)';dots.forEach((d,i)=>d.classList.toggle('active',i===cur));}
+document.getElementById('prevBtn').onclick=()=>{goTo(cur-1);reset();};
+document.getElementById('nextBtn').onclick=()=>{goTo(cur+1);reset();};
+dots.forEach(d=>d.onclick=()=>{goTo(+d.dataset.i);reset();});
+function reset(){clearInterval(timer);timer=setInterval(()=>goTo(cur+1),5000);}
+timer=setInterval(()=>goTo(cur+1),5000);
+let tx=0;
+const heroEl=document.getElementById('hero');
+heroEl.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+heroEl.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>50){goTo(d>0?cur+1:cur-1);reset();}},{passive:true});
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.12});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
