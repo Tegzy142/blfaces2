@@ -209,19 +209,59 @@ footer{background:var(--ink);}
 @media(max-width:768px){
   .nav-links{display:none;}
   .hamburger{display:flex;}
-  .slide-content{padding:0 28px;}
-  .services-grid{grid-template-columns:1fr;}
+  .hero{min-height:100svh;}
+  .slide-content{padding:0 24px;max-width:100%;}
+  .slide h1{font-size:clamp(2.4rem,10vw,3.8rem);}
+  .slide p{font-size:0.95rem;}
+  .hero-btns{flex-direction:column;align-items:stretch;gap:12px;}
+  .btn-white,.btn-outline-white{padding:13px 28px;text-align:center;}
+  .slider-prev,.slider-next{width:40px;height:40px;font-size:1rem;}
+  .slider-prev{left:12px;}.slider-next{right:12px;}
+  .stats-inner{grid-template-columns:1fr 1fr;}
+  .stat-item{padding:20px 16px;}
+  .stat-item h3{font-size:1.8rem;}
+  .stat-item:nth-child(2){border-right:none;}
+  .stat-item:nth-child(3){border-right:1px solid var(--border);}
+  .stat-item:nth-child(4){border-right:none;}
+  .section{padding:56px 20px;}
+  .section-title{font-size:clamp(2rem,8vw,3rem);}
+  .services-grid{grid-template-columns:1fr;gap:18px;}
+  .service-card-img{height:200px;}
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .about-img-main{height:260px;}
+  .about-img-sm{height:160px;}
+  .about-badge{width:88px;height:88px;bottom:-10px;right:-6px;}
+  .about-badge strong{font-size:1.4rem;}
+  .about-features{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:8px;}
+  .gal-item{height:180px!important;}
+  .gal-item:first-child{grid-row:span 1;height:180px!important;}
   .testimonials-grid{grid-template-columns:1fr;}
-  .footer-main{grid-template-columns:1fr;padding:50px 24px 40px;}
-  .footer-bottom{padding:20px 24px;}
-  .cta-banner{padding:60px 24px;}
+  .location-grid{grid-template-columns:1fr;gap:32px;}
+  .loc-map-img{height:300px;}
+  .loc-row{gap:14px;padding:18px 0;}
+  .loc-icon-box{width:38px;height:38px;font-size:0.95rem;}
+  .cta-banner{padding:56px 20px;}
+  .cta-btns{flex-direction:column;align-items:center;}
+  .btn-white-lg,.btn-bdr-white{width:100%;max-width:320px;text-align:center;padding:14px 24px;box-sizing:border-box;}
+  .footer-main{grid-template-columns:1fr;padding:48px 20px 36px;gap:32px;}
+  .footer-bottom{padding:20px 20px;flex-direction:column;text-align:center;gap:16px;}
+  .footer-socials{justify-content:center;}
 }
 @media(max-width:480px){
+  .slide-content{padding:0 20px;}
+  .slide h1{font-size:clamp(2rem,9vw,3rem);}
+  .slide-tag{font-size:0.68rem;}
+  .stat-item{padding:16px 12px;}
+  .stat-item h3{font-size:1.6rem;}
   .gallery-grid{grid-template-columns:1fr;}
   .gal-item{height:220px!important;}
-  .about-features{grid-template-columns:1fr;}
-  .hero-btns{flex-direction:column;align-items:flex-start;}
-  .stats-inner{grid-template-columns:1fr 1fr;}
+  .about-badge{bottom:8px;right:8px;}
+  .section{padding:48px 16px;}
+  .section-desc{font-size:0.9rem;}
+  .service-card-body{padding:20px;}
+  .t-card{padding:28px 20px;}
+  .nav-inner{padding:14px 16px;}
 }
 </style>
 </head>
@@ -325,7 +365,7 @@ footer{background:var(--ink);}
           <img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?w=600&q=75&fit=crop&crop=top" alt="Bridal Glam" loading="lazy"/>
         </div>
         <div class="service-card-body">
-          <h3>Bridal Glam + Gele</h3>
+          <h3>💍 Bridal Glam + Gele</h3>
           <p>Complete wedding day transformation — precision gele tying, long-wear foundation, and a luminous finish built for cameras and all-day celebrations.</p>
           <div class="service-footer">
             <span class="service-price">From ₦80,000</span>
@@ -338,7 +378,7 @@ footer{background:var(--ink);}
           <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=600&q=75&fit=crop&crop=top" alt="Editorial Glam" loading="lazy"/>
         </div>
         <div class="service-card-body">
-          <h3>Editorial & Shoot Glam</h3>
+          <h3>📸 Editorial & Shoot Glam</h3>
           <p>HD makeup for photography, birthdays, and special events — bold, precise, and stunning under any lighting condition.</p>
           <div class="service-footer">
             <span class="service-price">From ₦40,000</span>
@@ -351,7 +391,7 @@ footer{background:var(--ink);}
           <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=75&fit=crop&crop=top" alt="Home Service" loading="lazy"/>
         </div>
         <div class="service-card-body">
-          <h3>Home Service</h3>
+          <h3>🏠 Home Service</h3>
           <p>We come to you. Professional setup, premium products, and immaculate results at your home, hotel, or venue across Abuja.</p>
           <div class="service-footer">
             <span class="service-price">From ₦50,000</span>
@@ -364,7 +404,7 @@ footer{background:var(--ink);}
           <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=75&fit=crop&crop=top" alt="Makeup Masterclass" loading="lazy"/>
         </div>
         <div class="service-card-body">
-          <h3>Makeup Masterclass</h3>
+          <h3>🎓 Makeup Masterclass</h3>
           <p>Professional training from beginner to advanced — colour theory, skin prep, bridal application, and editorial techniques taught hands-on.</p>
           <div class="service-footer">
             <span class="service-price">Enquire for Pricing</span>
@@ -377,7 +417,7 @@ footer{background:var(--ink);}
           <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=600&q=75&fit=crop&crop=top" alt="1-on-1 Coaching" loading="lazy"/>
         </div>
         <div class="service-card-body">
-          <h3>1-on-1 Private Coaching</h3>
+          <h3>🤝 1-on-1 Private Coaching</h3>
           <p>Personalised sessions tailored entirely to your goals. Intense, focused, and built around what you need to master the craft.</p>
           <div class="service-footer">
             <span class="service-price">Enquire for Pricing</span>
@@ -390,7 +430,7 @@ footer{background:var(--ink);}
           <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=75&fit=crop&crop=top" alt="Self Application" loading="lazy"/>
         </div>
         <div class="service-card-body">
-          <h3>Self-Application Workshop</h3>
+          <h3>✨ Self-Application Workshop</h3>
           <p>Learn to glam yourself. Practical workshops that give everyday women the confidence to achieve a professional finish at home.</p>
           <div class="service-footer">
             <span class="service-price">Enquire for Pricing</span>
